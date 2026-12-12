@@ -3,7 +3,9 @@ builder = "DOCKERFILE"
 watchPatterns = ["/alloy/**"]
 
 [deploy]
-healthcheckPath = "/-/ready"
+# Railway rejects "/-/ready" as a healthcheck path, /metrics is served as soon as
+# the HTTP server is up.
+healthcheckPath = "/metrics"
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 10

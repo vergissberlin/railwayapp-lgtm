@@ -131,7 +131,21 @@ would travel unencrypted.
 
 ## 📏 Resource requirements
 
-Measured values follow after the first Railway test deploy.
+Measured on a fresh Railway deploy (December 2026, idle after a smoke test):
+
+| Service | RAM (idle / peak) | Volume after first boot |
+| --- | --- | --- |
+| Grafana | ~0.38 GB | ~0.19 GB |
+| Alloy | ~0.26 GB / 0.35 GB | – |
+| Loki | ~0.07 GB | ~0.08 GB |
+| Mimir | ~0.07 GB | ~0.08 GB |
+| Tempo | ~0.03 GB | ~0.08 GB |
+| **Total** | **~0.8 GB** | **~0.45 GB** |
+
+* **CPU:** short spike on first boot (Grafana migrations), close to zero when idle
+* **Cost:** roughly 8–10 USD/month on usage-based pricing at idle; RAM and volumes grow with ingest volume and retention
+* **Plan:** Hobby or higher. Trial/Free RAM and volume caps are too small for five services
+* Lower the retention variables to keep volumes small; raise `MIMIR_MAX_SERIES` only when needed
 
 ## 💾 Volume permissions
 
