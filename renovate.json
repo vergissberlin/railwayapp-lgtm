@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "Keep Grafana stack images in separate, reviewable PRs (no automerge)",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["grafana/**"],
+      "automerge": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+# Mimir monolithic configuration for Railway: single tenant, filesystem storage.
+# Note: Mimir's -config.expand-env uses ${VAR:default} (no dash) for defaults.
+multitenancy_enabled: false
+
+server:
+  http_listen_port: 9009
+  grpc_listen_port: 9095
+  log_level: ${MIMIR_LOG_LEVEL:warn}
+
+common:
+  storage:
+    backend: filesystem
+    filesystem:
+      dir: /data/mimir/storage
+
+blocks_storage:
+  storage_prefix: blocks
+  bucket_store:
+    sync_dir: /data/mimir/tsdb-sync
+  tsdb:
+    dir: /data/mimir/tsdb
+
+compactor:
+  data_dir: /data/mimir/compactor
+  sharding_ring:
+    kvstore:
+      store: memberlist
+
+distributor:
+  ring:
+    instance_addr: 127.0.0.1
+    kvstore:
+      store: memberlist
+
+ingester:
+  ring:
+    instance_addr: 127.0.0.1
+    kvstore:
+      store: memberlist
+    replication_factor: 1
+    final_sleep: 0s
+    min_ready_duration: 0s
+
+store_gateway:
+  sharding_ring:
+    replication_factor: 1
+
+ruler_storage:
+  storage_prefix: ruler
+
+alertmanager_storage:
+  storage_prefix: alertmanager
+
+limits:
+  compactor_blocks_retention_period: ${MIMIR_RETENTION_PERIOD:720h}
+  max_global_series_per_user: ${MIMIR_MAX_SERIES:300000}
+  ingestion_rate: 20000
+  ingestion_burst_size: 400000
+  max_label_names_per_series: 40
+  otel_metric_suffixes_enabled: true
+
+usage_stats:
+  enabled: false

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/vergissberlin/railway/main/docs/railway-template.schema.json",
+  "schemaVersion": 1,
+  "project": "railwayapp-lgtm",
+  "railwayProjectName": "Grafana LGTM Stack",
+  "repo": "vergissberlin/railwayapp-lgtm",
+  "displayName": "Grafana LGTM Stack",
+  "publishedCode": "grafana-lgtm-stack",
+  "image": "https://raw.githubusercontent.com/vergissberlin/railwayapp-lgtm/main/logo-lgtm.svg",
+  "description": "Grafana, Loki, Tempo, Mimir and Alloy with OTLP ingest, all pre-wired",
+  "workspaceAutomation": false,
+  "logoFile": "logo-lgtm.svg",
+  "badge": {
+    "label": "Grafana LGTM",
+    "color": "F46800",
+    "logo": "grafana"
+  }
+}

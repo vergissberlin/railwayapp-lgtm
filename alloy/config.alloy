@@ -1,0 +1,96 @@
+// Grafana Alloy: the single OTLP entry point of the stack.
+//
+//   OTLP/HTTP  :4318  -> exposed through the Railway public domain (HTTPS)
+//   OTLP/gRPC  :4317  -> private network only (alloy.railway.internal:4317)
+//
+// Every OTLP request must carry "Authorization: Bearer <OTLP_TOKEN>".
+// Traces go to Tempo, logs to Loki and metrics to Mimir, all via native OTLP.
+
+logging {
+  level  = coalesce(sys.env("ALLOY_LOG_LEVEL"), "warn")
+  format = "logfmt"
+}
+
+otelcol.auth.bearer "otlp" {
+  token = sys.env("OTLP_TOKEN")
+}
+
+otelcol.receiver.otlp "default" {
+  grpc {
+    endpoint = "[::]:4317"
+    auth     = otelcol.auth.bearer.otlp.handler
+  }
+
+  http {
+    endpoint = "[::]:4318"
+    auth     = otelcol.auth.bearer.otlp.handler
+  }
+
+  output {
+    metrics = [otelcol.processor.memory_limiter.default.input]
+    logs    = [otelcol.processor.memory_limiter.default.input]
+    traces  = [otelcol.processor.memory_limiter.default.input]
+  }
+}
+
+otelcol.processor.memory_limiter "default" {
+  check_interval = "1s"
+  limit          = coalesce(sys.env("ALLOY_MEMORY_LIMIT"), "200MiB")
+
+  output {
+    metrics = [otelcol.processor.batch.default.input]
+    logs    = [otelcol.processor.batch.default.input]
+    traces  = [otelcol.processor.batch.default.input]
+  }
+}
+
+otelcol.processor.batch "default" {
+  output {
+    metrics = [otelcol.exporter.otlphttp.mimir.input]
+    logs    = [otelcol.exporter.otlphttp.loki.input]
+    traces  = [otelcol.exporter.otlp.tempo.input]
+  }
+}
+
+otelcol.exporter.otlp "tempo" {
+  client {
+    endpoint = string.format("%s:4317", sys.env("TEMPO_HOST"))
+    tls {
+      insecure = true
+    }
+  }
+}
+
+otelcol.exporter.otlphttp "loki" {
+  client {
+    endpoint = string.format("http://%s:3100/otlp", sys.env("LOKI_HOST"))
+  }
+}
+
+otelcol.exporter.otlphttp "mimir" {
+  client {
+    endpoint = string.format("http://%s:9009/otlp", sys.env("MIMIR_HOST"))
+  }
+}
+
+// Self-monitoring: scrape Alloy, Loki, Tempo and Mimir once a minute.
+prometheus.exporter.self "alloy" { }
+
+prometheus.scrape "stack" {
+  targets = array.concat(
+    prometheus.exporter.self.alloy.targets,
+    [
+      {"__address__" = string.format("%s:3100", sys.env("LOKI_HOST")), "job" = "loki"},
+      {"__address__" = string.format("%s:3200", sys.env("TEMPO_HOST")), "job" = "tempo"},
+      {"__address__" = string.format("%s:9009", sys.env("MIMIR_HOST")), "job" = "mimir"},
+    ],
+  )
+  scrape_interval = "60s"
+  forward_to      = [prometheus.remote_write.mimir.receiver]
+}
+
+prometheus.remote_write "mimir" {
+  endpoint {
+    url = string.format("http://%s:9009/api/v1/push", sys.env("MIMIR_HOST"))
+  }
+}
