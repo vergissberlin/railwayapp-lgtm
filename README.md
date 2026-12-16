@@ -7,7 +7,7 @@ Deploy a complete, pre-wired observability stack on Railway with one click:
 single OpenTelemetry (OTLP) entry point. Send OTLP from any app and explore traces, logs and
 metrics, correlated with each other, in Grafana within minutes.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy?referralCode=2_sIT9)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/grafana-lgtm-stack?referralCode=2_sIT9)
 
 # Deploy and Host Grafana LGTM Stack
 
