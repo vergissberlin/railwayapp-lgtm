@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/vergissberlin/railwayapp-lgtm/compare/v1.0.0...v1.0.1) (2026-12-16)
+
+
+### Documentation
+
+* add shared template badge footer ([1c4d0a0](https://github.com/vergissberlin/railwayapp-lgtm/commit/1c4d0a0cb5ea526fd5078c157c4f7aa70328feca))
+
 ## 1.0.0 (2026-12-16)
 
 
