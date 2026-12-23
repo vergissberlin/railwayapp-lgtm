@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.1](https://github.com/vergissberlin/railwayapp-lgtm/compare/v1.0.0...v1.0.1) (2026-12-23)
+
+
+### Documentation
+
+* absolute template header URL, square logo and clean deploy button ([989a48f](https://github.com/vergissberlin/railwayapp-lgtm/commit/989a48f7edc08f31a6988c72a8dbefddc79f008b))
+* add shared template badge footer ([1c4d0a0](https://github.com/vergissberlin/railwayapp-lgtm/commit/1c4d0a0cb5ea526fd5078c157c4f7aa70328feca))
+* fix template header (absolute banner URL, logo, deploy button) ([2c241bc](https://github.com/vergissberlin/railwayapp-lgtm/commit/2c241bce7fda79e8f9301169fd27d3e3319e7daa))
+
 ## 1.0.0 (2026-12-16)
 
 
