@@ -1,4 +1,4 @@
-FROM grafana/grafana:13.4.0
+FROM grafana/grafana:13.4.1
 
 # GF_LOG_FILTERS=migrator:warn keeps the ~700 first-boot migrations from
 # hitting Railway's log rate limit. Datasources are provisioned from
