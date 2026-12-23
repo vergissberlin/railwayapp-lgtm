@@ -1,6 +1,6 @@
 # Grafana LGTM Stack for Railway
 
-![Template Header](./template-header.svg)
+![Template Header](https://raw.githubusercontent.com/vergissberlin/railwayapp-lgtm/main/template-header.svg)
 
 Deploy a complete, pre-wired observability stack on Railway with one click:
 **Grafana**, **Loki** (logs), **Tempo** (traces), **Mimir** (metrics) and **Grafana Alloy** as the
