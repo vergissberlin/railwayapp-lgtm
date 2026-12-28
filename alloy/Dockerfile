@@ -1,4 +1,4 @@
-FROM grafana/alloy:v1.22.1
+FROM grafana/alloy:v1.23.0
 
 COPY config.alloy /etc/alloy/config.alloy
 
