@@ -1,4 +1,4 @@
-FROM grafana/mimir:3.2.7
+FROM grafana/mimir:3.2.8
 
 # Railway mounts volumes as root:root while the upstream image runs as an
 # unprivileged user (non-root). To keep the upstream image untouched (no extra
